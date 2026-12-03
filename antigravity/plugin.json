@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "pingstack",
   "displayName": "Pingstack",
-  "version": "1.3.0",
-  "description": "Monitor cron jobs, websites, TCP ports, DNS records, SSL certificates and domain expiry. Manage checks, dashboards and notification groups, and read incidents, uptime and latency.",
+  "version": "1.4.0",
+  "description": "Monitor cron jobs, websites, TCP ports, DNS records, SSL certificates and domain expiry. Manage checks, dashboards, notification groups and incidents, and read uptime and latency.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Add a daily heartbeat for the backup job with a 15 minute grace period and attach it to the Infrastructure dashboard",
