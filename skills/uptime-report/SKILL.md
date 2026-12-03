@@ -25,7 +25,7 @@ Call `get_account_capabilities` and note:
 
 For the period chosen:
 
-- `list_incidents` with `days`, and `check_id` when reporting on a subset. Each incident has the check's name, its `cause`, when it started and resolved, and `duration_seconds`. An open incident has `resolved_at: null`, and its duration counts up to now.
+- `list_incidents` with `days` and `source: "automatic"`, and `check_id` when reporting on a subset. Incidents a person opened (`source: "manual"`) are announcements: they have no check of their own and don't count as downtime, so leave them out of the downtime figures and mention them separately if the user wants them. Each incident has the check's name, its `cause`, when it started and resolved, and `duration_seconds`. An open incident has `resolved_at: null`, and its duration counts up to now.
 - `get_check_uptime` for each check, with `days` and `time_zone`. Read `uptime_percentage` and `downtime_seconds`. A null `uptime_percentage` means the check has no runs or incidents yet.
 - `get_check_metrics` for website, DNS and TCP checks, for `p50_duration_ms` and `p95_duration_ms`. Heartbeat, domain and SSL checks have no response times, and the call returns `invalid_kind` for them.
 - `get_check` for domain and SSL checks, to read `expires_on`.

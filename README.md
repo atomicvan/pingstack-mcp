@@ -13,7 +13,8 @@ Ask your agent to add a heartbeat check for the backup job it just wrote, with
 the right cron schedule, time zone and grace period. Ask which checks had
 incidents last week, why, and how long they were down. Ask it to build a
 dashboard for a client, publish it as a status page and set up who gets
-alerted.
+alerted. Ask it to open an incident on your status page, post updates as you
+work on the problem and resolve it when you're done.
 
 This repository holds the setup files and directory listings for the hosted
 server. The server itself runs at Pingstack, so there's nothing to install or
@@ -140,7 +141,7 @@ in through a browser.
 
 ## Tools
 
-The server has 35 tools. Your client only sees the ones the connection has
+The server has 39 tools. Your client only sees the ones the connection has
 permission for.
 
 **Checks**
@@ -161,9 +162,15 @@ permission for.
 
 | Tool | What it does |
 | --- | --- |
-| `list_incidents` | Incidents with their cause, newest first, filtered by check and state |
+| `list_incidents` | Incidents with their cause, newest first, filtered by check, state and whether a check or a person opened them |
 | `get_incident` | One incident |
-| `create_incident_update` | Post a status update on an incident |
+| `create_incident_update` | Post a status update on an incident, and move it to investigating, identified, monitoring or resolved |
+| `create_incident` | Open an incident on your status pages by hand, with a title, an impact, the checks it affects and a first update |
+| `update_incident` | Change an incident's title, impact or affected checks, or attach automatic incidents to it |
+| `resolve_incident` | Resolve an incident a person opened, with an optional final update |
+
+An incident a person opens never sends alerts and never counts as downtime.
+Incidents a check opens still resolve when the check recovers.
 
 **Notification groups**
 
@@ -203,6 +210,7 @@ These permissions start unticked when you approve a connection, each with a
 | `delete_check` | Delete a check and its history for good |
 | `delete_dashboard` | Delete a private dashboard. Its checks are kept |
 | `delete_notification_group` | Delete an alert group |
+| `delete_incident` | Delete an incident and its updates for good. One a check opened can go only after it resolves, and its downtime leaves the check's uptime |
 | `unpublish_dashboard` | Take a status page offline |
 
 A connection can delete 10 items a minute. A few minutes after it deletes
@@ -242,6 +250,7 @@ it tells your agent the limit and returns an upgrade link for a person to open.
 - Add a daily heartbeat for the backup job with a 15 minute grace period and put it on the Infrastructure dashboard.
 - Which checks had incidents in the last 7 days, what caused them, and how long were they down?
 - Create a dashboard for the Northstar client with their checks in two sections, then a notification group with Alex and me in it, and alert that group for every check on the dashboard.
+- Open an incident called "Checkout errors" on the API and Checkout checks, partial outage, and say we're investigating.
 - Pause the staging checks while we migrate the database, and resume them when I say so.
 - Create website and SSL certificate checks for every domain in this README.
 - What's the p95 latency for the API check over the last 30 days?
