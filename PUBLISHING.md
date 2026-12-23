@@ -67,22 +67,21 @@ name the server's tools, so update them when a tool is renamed or removed.
 
 ## Gemini CLI
 
-`gemini extensions install https://github.com/atomicvan/pingstack-mcp`
-installs straight from the default branch. The repository needs the
+Gemini CLI installs the extension straight from the default branch. The repository needs the
 `gemini-cli-extension` GitHub topic to appear in the extension gallery.
 
 ## Cursor plugin
 
 `.cursor-plugin/plugin.json` makes this repository a Cursor plugin, and
-`mcp.json` (not Claude's `.mcp.json`) is its server. The logo is
-`assets/icon-512.png`. Cursor Marketplace submissions go through
+`mcp.json` (not Claude's `.mcp.json`) is its server. Its logo is the 512px
+icon in the assets folder. Cursor Marketplace submissions go through
 https://cursor.com/marketplace/publish; the checklist is in
 https://cursor.com/docs/reference/plugins.
 
 ## Antigravity plugin
 
 The plugin lives in `antigravity/` (`plugin.json`, `mcp_config.json`, its own
-`README.md` and `assets/logo.png`), apart from the repository root, because
+`README.md` and a logo in its assets folder), apart from the repository root, because
 Antigravity's strict check warns about the Claude and Gemini files there. The
 logo is the color mark with transparent padding, so it works on light and dark
 themes. Before tagging, check it with
