@@ -17,7 +17,8 @@ by default.
 - Create and update heartbeat, website, TCP, DNS, SSL certificate and domain checks
 - Create dashboards, organize them into sections and publish them as status pages
 - Create notification groups from people on your account and assign them to checks
-- List incidents with their causes, post incident updates, and read uptime, daily history, run history and latency
+- List incidents with their causes, and read uptime, daily history, run history and latency
+- Open an incident on your status pages, post updates on it and resolve it
 - Read your plan's limits and usage
 - Pause and delete, when you turn those permissions on
 
