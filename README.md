@@ -102,15 +102,7 @@ codex mcp login pingstack
 
 **Google Antigravity**
 
-Install the plugin in the `antigravity` folder with the Antigravity CLI. The
-app picks it up too. You sign in in the browser the first time it connects:
-
-```sh
-git clone https://github.com/atomicvan/pingstack-mcp
-agy plugin install ./pingstack-mcp/antigravity
-```
-
-Or add this to `~/.gemini/config/mcp_config.json`, then click **Authenticate**
+Add this to `~/.gemini/config/mcp_config.json`, then click **Authenticate**
 next to `pingstack` under Agent settings → Customizations:
 
 ```json
@@ -125,16 +117,11 @@ next to `pingstack` under Agent settings → Customizations:
 
 **Gemini CLI**
 
-Install it as an extension:
-
-```sh
-gemini extensions install https://github.com/atomicvan/pingstack-mcp
-```
-
-Then run `/mcp auth pingstack`.
+Install Pingstack from the Gemini CLI extension gallery, then run
+`/mcp auth pingstack`.
 
 The [client setup guide](https://docs.pingstack.io/mcp/clients/) covers
-each client in more detail, plus how to use an
+each client in more detail, including the Antigravity plugin, plus how to use an
 [API key](https://docs.pingstack.io/mcp/api-key/) when your client can't sign
 in through a browser.
 
