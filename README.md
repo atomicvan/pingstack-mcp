@@ -211,7 +211,8 @@ agent through a whole job, so you don't have to prompt every step.
 
 In Claude Code, run one with `/pingstack:monitor-cron-job`, or describe what
 you want and Claude picks the skill. The skills are plain Markdown in the
-[`skills`](skills) folder.
+[`skills`](skills) folder (the Claude Code plugin carries a copy in
+[`claude/skills`](claude/skills)).
 
 ## What it won't do
 

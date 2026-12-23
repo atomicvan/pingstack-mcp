@@ -4,7 +4,7 @@ These steps are for Pingstack maintainers.
 
 ## Keep the versions in step
 
-`server.json`, `gemini-extension.json`, `.claude-plugin/plugin.json`,
+`server.json`, `gemini-extension.json`, `claude/.claude-plugin/plugin.json`,
 `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json` and
 `antigravity/plugin.json` carry the same version as the `version` the server
 reports in the app (`Automation::Tools::VERSION` in
@@ -52,18 +52,26 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.pingstack/
 
 ## Claude Code plugin
 
-`.claude-plugin/marketplace.json` makes this repository a plugin marketplace,
-and `.mcp.json` is the plugin's server. Check both with
-`claude plugin validate .` before tagging.
+`.claude-plugin/marketplace.json` makes this repository a plugin marketplace.
+The plugin itself lives in `claude/`: its `.claude-plugin/plugin.json`, its
+`.mcp.json` server, its own copy of the skills and `.claude-plugin/icon.png`.
+It's kept apart from the rest of the repository because the Claude plugin
+directory refuses a new plugin that contains any image besides its icon, and
+the Cursor and Antigravity logos live here too. Keep `claude/` free of other
+images and fonts, and don't name the icon file anywhere in it. Check the
+marketplace and the plugin with `claude plugin validate .` and
+`claude plugin validate claude` before tagging.
 
 ## Skills
 
-The `skills` folder holds one folder per skill, each with a `SKILL.md`. Claude
-Code and Cursor both find them there without a manifest entry. Keep each
+The `skills` folder holds one folder per skill, each with a `SKILL.md`, and
+Cursor finds them there without a manifest entry. `claude/skills` is a copy for
+the Claude Code plugin: change both together, and check they match with
+`diff -r skills claude/skills`. Keep each
 skill's `name` equal to its folder name, in lowercase with hyphens, and keep
 the frontmatter to `name` and `description` so both clients accept it. Skills
 name the server's tools, so update them when a tool is renamed or removed.
-`claude plugin validate .` checks them along with the plugin.
+`claude plugin validate claude` checks the Claude copy along with the plugin.
 
 ## Gemini CLI
 
