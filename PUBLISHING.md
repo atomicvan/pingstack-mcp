@@ -73,6 +73,21 @@ the frontmatter to `name` and `description` so both clients accept it. Skills
 name the server's tools, so update them when a tool is renamed or removed.
 `claude plugin validate claude` checks the Claude copy along with the plugin.
 
+## Checks
+
+The Plugin checks workflow runs on every pull request and every push to `main`.
+The Claude Code plugin directory publishes passing versions from `main` on its
+own, so merge only when it's green. Run the same checks locally with
+`node scripts/check-plugin.mjs`, `claude plugin validate .` and
+`claude plugin validate claude`. The script fails when:
+
+- the version differs across the Claude, marketplace, Cursor, Gemini,
+  Antigravity and registry manifests
+- any Pingstack MCP address isn't `https://app.pingstack.io/mcp`
+- `claude/skills` doesn't match `skills`
+- `claude/` holds an image or font other than its icon, or names one
+- the icon isn't a square PNG from 512 to 2048 pixels and under 2 MB
+
 ## Gemini CLI
 
 Gemini CLI installs the extension straight from the default branch. The repository needs the
