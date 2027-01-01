@@ -205,7 +205,7 @@ agent through a whole job, so you don't have to prompt every step.
 
 | Skill | What it does |
 | --- | --- |
-| `monitor-cron-job` | Reads a job's schedule, creates a matching heartbeat check and adds the ping to the job |
+| `monitor-cron-job` | Reads a job's schedule, creates a matching heartbeat check, then adds the ping to a job in your project or shows you the line for a crontab or systemd timer |
 | `client-dashboard` | Builds a dashboard for a client or team, organizes it into sections and sets up who gets alerted |
 | `uptime-report` | Writes up uptime, incidents and their causes for a dashboard or the whole account |
 
