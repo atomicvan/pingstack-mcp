@@ -79,6 +79,14 @@ user's machine. They show the lines for the user to add. The Claude plugin
 directory refuses those edits from organizations that aren't Verified, even
 when the user asks for them (decided on appeal, December 31, 2026).
 
+Skills and `claude/README.md` also can't contain commands, code blocks,
+variables such as an environment variable with a dollar sign, or names of
+settings files. The directory refuses those automatically. Describe the step
+in plain words, and Claude writes the command when it runs the skill. The
+plugin has its own README because `claude plugin validate` falls back to the
+one at the root, which has setup commands. Ignore its advice to add an install
+line.
+
 ## Checks
 
 The Plugin checks workflow runs on every pull request and every push to `main`.
@@ -92,6 +100,8 @@ own, so merge only when it's green. Run the same checks locally with
 - any Pingstack MCP address isn't `https://app.pingstack.io/mcp`
 - `claude/skills` doesn't match `skills`
 - `claude/` holds an image or font other than its icon, or names one
+- text in `claude/` has a code block, command, variable, command option, system
+  path, or the name of a settings or agent file
 - the icon isn't a square PNG from 512 to 2048 pixels and under 2 MB
 
 ## Gemini CLI
