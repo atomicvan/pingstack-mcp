@@ -2,6 +2,8 @@
 
 <img src="assets/icon-512.png" alt="Pingstack" width="96" align="right">
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-atomicvan-pingstack-mcp-06509981/badge.svg)](https://www.tensorblock.co/mcp/servers/github-atomicvan-pingstack-mcp-06509981)
+
 [![Pingstack MCP connector](https://glama.ai/mcp/connectors/io.pingstack.app/pingstack/badges/score.svg)](https://glama.ai/mcp/connectors/io.pingstack.app/pingstack)
 
 [Pingstack](https://pingstack.io) monitors cron jobs and scheduled tasks with
