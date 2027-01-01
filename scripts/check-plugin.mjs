@@ -79,6 +79,30 @@ for (const path of walk("claude")) {
   }
 }
 
+// The Claude plugin's text holds no commands, variables or settings file names.
+// The directory's automatic check refuses a version that has them.
+const COMMAND_TEXT = [
+  [/```|~~~/, "a code block"],
+  [/\b(curl|wget|npm|npx|pnpm|yarn|bunx?|pipx?|uvx?|brew|apt(-get)?|sudo|systemctl|crontabs?|chmod|bash|git clone)\b/i, "a command"],
+  [/\$[\w{(?]/, "a variable"],
+  [/(^|[\s`(])--?[a-z][\w-]*/, "a command option"],
+  [/[\w/-]*\.(env|ya?ml|json|toml|ini|sh)\b/i, "a settings or script file"],
+  [/\/etc\//, "a system path"],
+  [/\b(CLAUDE|AGENTS|GEMINI)\.md\b|\b(SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b/, "an agent file or hook"],
+  [/&#?\w+;/, "a character code"],
+];
+for (const path of walk("claude").filter((path) => path !== ICON && !path.endsWith("/.mcp.json"))) {
+  read(path)
+    .toString()
+    .split("\n")
+    .forEach((line, index) => {
+      for (const [pattern, what] of COMMAND_TEXT) {
+        const found = line.match(pattern);
+        if (found) errors.push(`${path}:${index + 1}: has ${what} (${found[0].trim()}), which the Claude plugin directory refuses`);
+      }
+    });
+}
+
 // The icon is a square PNG, 512 to 2048 pixels, under 2 MB.
 const icon = read(ICON);
 const isPng = icon.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
