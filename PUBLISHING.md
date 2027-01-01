@@ -73,6 +73,12 @@ the frontmatter to `name` and `description` so both clients accept it. Skills
 name the server's tools, so update them when a tool is renamed or removed.
 `claude plugin validate claude` checks the Claude copy along with the plugin.
 
+Skills may edit files in the user's project, but must never edit crontabs,
+`/etc/cron.d`, systemd units or anything else that changes what runs on the
+user's machine. They show the lines for the user to add. The Claude plugin
+directory refuses those edits from organizations that aren't Verified, even
+when the user asks for them (decided on appeal, December 31, 2026).
+
 ## Checks
 
 The Plugin checks workflow runs on every pull request and every push to `main`.
